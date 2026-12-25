@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Download } from 'lucide-react';
 import { FINE_POINTER, MOTION_OK, gsap, onIntro, useGSAP } from '@/lib/gsap';
 import { profile } from '@/lib/content';
 import { Magnetic, RollText } from './ui';
@@ -70,11 +70,17 @@ export default function Hero() {
           {profile.intro}
         </p>
 
-        <div className="hero-fade flex flex-wrap gap-3 md:col-span-3 md:col-start-10 md:justify-end">
+        <div className="hero-fade flex flex-wrap gap-3 md:col-span-6 md:col-start-7 md:justify-end">
           <Magnetic>
             <a href="/proyek" className="btn-accent group">
               <RollText>Lihat proyek</RollText>
               <ArrowDown className="h-4 w-4 transition-transform duration-500 group-hover:translate-y-0.5" />
+            </a>
+          </Magnetic>
+          <Magnetic>
+            <a href="/cv.pdf" download="CV-Ahmad-Rizal.pdf" className="btn-ghost group">
+              <RollText>Download CV</RollText>
+              <Download className="h-4 w-4 transition-transform duration-500 group-hover:translate-y-0.5" />
             </a>
           </Magnetic>
           <Magnetic>
