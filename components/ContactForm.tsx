@@ -19,7 +19,7 @@ export default function ContactForm() {
     // Kotak centang tersembunyi ini hanya diisi oleh bot spam.
     if (new FormData(e.currentTarget).get('botcheck')) return;
 
-    const subject = `Pesan baru dari ${name} lewat portofolio`;
+    const subject = `New message from ${name} via portfolio`;
     if (!WEB3FORMS_KEY) {
       const body = `${message}\n\n${name} (${email})`;
       window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -31,7 +31,7 @@ export default function ContactForm() {
       const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject, from_name: 'Portofolio', name, email, message }),
+        body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject, from_name: 'Portfolio', name, email, message }),
       });
       const json = await res.json();
       if (!json.success) throw new Error(json.message);
@@ -52,19 +52,19 @@ export default function ContactForm() {
   return (
     <form onSubmit={submit} className="contact-fade">
       <p className="font-display text-2xl font-semibold">
-        Hubungi<span className="text-accent">.</span>
+        Get in touch<span className="text-accent">.</span>
       </p>
 
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="cf-name" className={label}>
-            Nama anda <span className="text-accent">*</span>
+            Your name <span className="text-accent">*</span>
           </label>
-          <input id="cf-name" value={name} onChange={(e) => setName(e.target.value)} required maxLength={80} autoComplete="name" placeholder="Nama lengkap" className={field} />
+          <input id="cf-name" value={name} onChange={(e) => setName(e.target.value)} required maxLength={80} autoComplete="name" placeholder="Full name" className={field} />
         </div>
         <div>
           <label htmlFor="cf-email" className={label}>
-            Email anda <span className="text-accent">*</span>
+            Your email <span className="text-accent">*</span>
           </label>
           <input
             id="cf-email"
@@ -74,7 +74,7 @@ export default function ContactForm() {
             required
             maxLength={120}
             autoComplete="email"
-            placeholder="nama@email.com"
+            placeholder="name@email.com"
             className={field}
           />
         </div>
@@ -82,7 +82,7 @@ export default function ContactForm() {
 
       <div className="mt-5">
         <label htmlFor="cf-message" className={label}>
-          Pesan <span className="text-accent">*</span>
+          Message <span className="text-accent">*</span>
         </label>
         <textarea
           id="cf-message"
@@ -94,14 +94,14 @@ export default function ContactForm() {
           required
           maxLength={2000}
           rows={5}
-          placeholder="Ceritakan ide atau keperluanmu…"
+          placeholder="Tell me about your idea or what you need…"
           className={`${field} resize-none`}
         />
       </div>
       <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
 
       <button type="submit" disabled={status === 'sending'} className="btn-accent group mt-6 disabled:opacity-60">
-        {status === 'sending' ? 'Mengirim…' : status === 'sent' ? 'Terkirim' : 'Send'}
+        {status === 'sending' ? 'Sending…' : status === 'sent' ? 'Sent' : 'Send'}
         {status === 'sending' ? (
           <Loader2 className="h-4 w-4 animate-spin" />
         ) : status === 'sent' ? (
@@ -111,7 +111,7 @@ export default function ContactForm() {
         )}
       </button>
       <p aria-live="polite" className="mt-3 text-sm text-red-400 empty:mt-0">
-        {status === 'error' && 'Pesan gagal terkirim. Coba lagi, atau kirim langsung ke email di samping.'}
+        {status === 'error' && 'Your message could not be sent. Please try again, or email me directly.'}
       </p>
     </form>
   );

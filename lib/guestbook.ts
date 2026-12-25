@@ -58,6 +58,6 @@ export async function toAvatar(file: File): Promise<Blob> {
   canvas.getContext('2d')!.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, AVATAR_SIZE, AVATAR_SIZE);
   img.close();
   return new Promise((resolve, reject) =>
-    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('Foto tidak bisa diproses'))), 'image/webp', 0.85),
+    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('Photo could not be processed'))), 'image/webp', 0.85),
   );
 }

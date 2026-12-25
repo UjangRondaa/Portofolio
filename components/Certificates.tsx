@@ -30,14 +30,14 @@ export default function Certificates() {
 
   return (
     <section ref={root} id="sertifikat" className="relative px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
-      <SectionLabel>Sertifikat</SectionLabel>
+      <SectionLabel>Certificates</SectionLabel>
       <div className="mt-5 flex flex-wrap items-end justify-between gap-6">
         <h2 className="line-mask">
           <span className="cert-heading block font-display text-5xl font-semibold tracking-[-0.03em] sm:text-7xl">
-            Bukti <span className="text-accent">pencapaian</span>
+            Proof of <span className="text-accent">achievement</span>
           </span>
         </h2>
-        <p className="max-w-sm text-muted">sertifikat yang sudah saya peroleh.</p>
+        <p className="max-w-sm text-muted">Certificates I have earned.</p>
       </div>
 
       <ul className="cert-grid mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -46,8 +46,8 @@ export default function Certificates() {
             <button
               type="button"
               onClick={() => open(c)}
-              data-cursor="Lihat"
-              aria-label={`Lihat sertifikat ${c.title}`}
+              data-cursor="View"
+              aria-label={`View certificate ${c.title}`}
               className="relative block aspect-[1400/989] overflow-hidden rounded-[1.25rem] bg-raised"
             >
               <Image
@@ -72,7 +72,7 @@ export default function Certificates() {
               </p>
               <h3 className="mt-4 font-display text-2xl font-semibold leading-tight tracking-tight">{c.title}</h3>
               <p className="mt-2 font-mono text-xs text-muted">
-                {c.hours ? `${c.hours} jam belajar · ` : ''}ID {c.credentialId}
+                {c.hours ? `${c.hours} learning hours · ` : ''}ID {c.credentialId}
               </p>
               <a
                 href={c.href}
@@ -80,7 +80,7 @@ export default function Certificates() {
                 rel="noopener noreferrer"
                 className="group/link mt-6 inline-flex items-center gap-2 self-start text-sm font-semibold transition-colors hover:text-accent lg:mt-auto lg:pt-6"
               >
-                Verifikasi sertifikat
+                Verify certificate
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover/link:rotate-45" />
               </a>
             </div>
@@ -99,12 +99,12 @@ export default function Certificates() {
             <button
               type="button"
               onClick={() => dialog.current?.close()}
-              aria-label="Tutup"
+              aria-label="Close"
               className="absolute right-3 top-3 z-10 grid h-11 w-11 place-items-center rounded-full bg-bg/80 text-ink backdrop-blur transition-colors hover:bg-accent hover:text-accent-ink"
             >
               <X className="h-5 w-5" />
             </button>
-            <Image src={active.image} alt={`Sertifikat ${active.title}`} width={1400} height={989} sizes="92vw" className="h-auto w-full rounded-2xl" />
+            <Image src={active.image} alt={`Certificate ${active.title}`} width={1400} height={989} sizes="92vw" className="h-auto w-full rounded-2xl" />
             <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-4">
               <span>
                 <span className="block font-display text-xl font-semibold">{active.title}</span>
@@ -113,7 +113,7 @@ export default function Certificates() {
                 </span>
               </span>
               <a href={active.href} target="_blank" rel="noopener noreferrer" className="btn-accent group">
-                Verifikasi
+                Verify
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover:rotate-45" />
               </a>
             </figcaption>

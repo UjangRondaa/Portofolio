@@ -69,17 +69,17 @@ export default function Projects() {
       <div className="proj-pin flex flex-col justify-center py-24 lg:motion-safe:h-[100svh] lg:motion-safe:overflow-hidden lg:motion-safe:py-0">
         <div className="flex flex-wrap items-end justify-between gap-6 px-5 sm:px-8 lg:px-12">
           <div>
-            <SectionLabel>Proyek pilihan</SectionLabel>
+            <SectionLabel>Selected projects</SectionLabel>
             <h2 className="line-mask mt-5">
               <span className="proj-heading block font-display text-5xl font-semibold tracking-[-0.03em] sm:text-7xl">
-                Karya <em className="font-light">terbaru</em><span className="text-accent">.</span>
+                Latest <em className="font-light">work</em><span className="text-accent">.</span>
               </span>
             </h2>
           </div>
           <div className="hidden w-56 lg:motion-safe:block">
             <p className="mb-2 flex justify-between font-mono text-xs text-muted">
-              <span>Geser</span>
-              <span>{pad(projects.length)} proyek</span>
+              <span>Scroll</span>
+              <span>{pad(projects.length)} projects</span>
             </p>
             <div className="h-px bg-line">
               <div className="proj-progress h-full origin-left scale-x-0 bg-accent" />
@@ -102,7 +102,7 @@ export default function Projects() {
               <BrandIcon name="github" className="h-10 w-10 text-muted transition-colors group-hover:text-accent" />
               <span className="mt-16 block">
                 <span className="block font-display text-4xl font-semibold leading-tight">
-                  Lihat semua di GitHub
+                  See everything on GitHub
                   <ArrowUpRight className="ml-2 inline h-8 w-8 transition-transform duration-500 group-hover:rotate-45" />
                 </span>
                 <span className="mt-3 block font-mono text-sm text-muted">{github.handle}</span>
@@ -118,7 +118,7 @@ export default function Projects() {
 function ProjectCard({ project: p, index }: { project: Project; index: number }) {
   const Icon = p.icon;
   const Wrapper = p.href ? 'a' : 'div';
-  const linkProps = p.href ? { href: p.href, target: '_blank', rel: 'noopener noreferrer', 'data-cursor': 'Buka' } : {};
+  const linkProps = p.href ? { href: p.href, target: '_blank', rel: 'noopener noreferrer', 'data-cursor': 'Open' } : {};
 
   return (
     <article className="proj-card shrink-0 lg:motion-safe:h-[min(68svh,36rem)] lg:motion-safe:w-[min(72vw,60rem)]">
@@ -168,10 +168,10 @@ function ProjectCard({ project: p, index }: { project: Project; index: number })
                 <span className="grid h-9 w-9 place-items-center rounded-full bg-ink text-bg transition-colors duration-300 group-hover:bg-accent">
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover:rotate-45" />
                 </span>
-                Lihat kode di GitHub
+                View code on GitHub
               </>
             ) : (
-              <span className="text-muted">Repositori pribadi</span>
+              <span className="text-muted">Private repository</span>
             )}
           </p>
         </div>

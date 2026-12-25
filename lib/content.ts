@@ -20,9 +20,9 @@ export const profile = {
   nickname: 'ijal',
   role: 'Backend & Full-stack Developer',
   intro:
-    'Mahasiswa Informatika di Universitas AMIKOM Yogyakarta. Saya membangun aplikasi web dari server sampai tampilan, dan sedang mendalami data serta AI Engineering.',
+    'Informatics student at Universitas AMIKOM Yogyakarta. I build web apps from the server to the interface, and I am currently diving into data and AI Engineering.',
   about:
-    'Saya adalah seorang perantau yang sedang menempuh pendidikan di Universitas AMIKOM Yogyakarta. Saya suka mempelajari hal-hal baru, baru baru ini saya sedang mendalami data dan AI Engineering. Saya juga suka membangun web agar mempermudah  pekerjaan sehari-hari. Suka bermain game dan melakukan aktivitas sehat seperti Gym',
+    'I moved away from home to study at Universitas AMIKOM Yogyakarta. I love learning new things, and lately I have been diving into data and AI Engineering. I also enjoy building websites that make everyday work easier. Outside of code, I play games and stay active at the gym.',
   location: 'Yogyakarta, Indonesia',
   timeZone: 'Asia/Jakarta',
   // Isi email supaya tombol kontak membuka email. Jika kosong, tombol mengarah ke GitHub.
@@ -52,20 +52,20 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: 'Klasifikasi Emosi Wajah',
-    category: 'Final Project Kecerdasan Buatan',
+    title: 'Facial Emotion Classification',
+    category: 'Artificial Intelligence Final Project',
     year: '2026',
-    desc: 'Model Convolutional Neural Network (CNN) yang mengenali emosi seseorang dari gambar wajahnya.',
+    desc: 'A Convolutional Neural Network (CNN) model that recognizes a person\'s emotion from an image of their face.',
     tags: ['Deep Learning', 'CNN', 'Computer Vision'],
     href: 'https://github.com/UjangRondaa/Final-Project-AI',
     icon: ScanFace,
     color: '#8B5CF6',
   },
   {
-    title: 'Prediksi Status Obesitas',
-    category: 'UTS Data Mining',
+    title: 'Obesity Status Prediction',
+    category: 'Data Mining Midterm Project',
     year: '2026',
-    desc: 'Sistem yang memprediksi status obesitas seseorang menggunakan algoritma Random Forest.',
+    desc: 'A system that predicts a person\'s obesity status using the Random Forest algorithm.',
     tags: ['Machine Learning', 'Random Forest', 'Data Mining'],
     href: 'https://huggingface.co/spaces/ijalkeren/obesityscan',
     icon: HeartPulse,
@@ -73,19 +73,19 @@ export const projects: Project[] = [
   },
   {
     title: 'Gym Data',
-    category: 'Proyek pribadi',
+    category: 'Personal project',
     year: '2026',
-    desc: 'Mengajarkan tentang menggunakan alat Gym yang baik dan benar,',
+    desc: 'A guide to using gym equipment properly and safely.',
     tags: ['Node.js', 'Express', 'MySQL'],
     href: 'https://ujangrondaa.github.io/repdata-gym/',
     icon: Dumbbell,
     color: '#2EE6D6',
   },
   {
-    title: 'Dompet Rumah',
-    category: 'Proyek pribadi',
+    title: 'Home Wallet',
+    category: 'Personal project',
     year: '2026',
-    desc: 'Aplikasi keuangan rumah tangga untuk mencatat transaksi, mengatur anggaran, dan memantau target tabungan bersama anggota keluarga.',
+    desc: 'A household finance app for recording transactions, managing budgets, and tracking savings goals together with family members.',
     tags: ['HTML', 'CSS', 'JavaScript'],
     href: 'https://ujangrondaa.github.io/Money-management/#/overview',
     icon: Wallet,
@@ -105,31 +105,31 @@ export type SkillGroup = {
 export const skills: SkillGroup[] = [
   {
     title: 'Backend',
-    desc: 'Merancang API, autentikasi, dan penyimpanan data.',
+    desc: 'Designing APIs, authentication, and data storage.',
     icon: Server,
     items: ['Node.js', 'Express', 'NestJS', 'MySQL', 'REST API', 'JWT'],
   },
   {
     title: 'Frontend',
-    desc: 'Membangun antarmuka yang cepat dan responsif.',
+    desc: 'Building fast, responsive interfaces.',
     icon: LayoutTemplate,
     items: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'GSAP'],
   },
   {
     title: 'Data & AI',
-    desc: 'Mengolah data dan melatih model machine learning.',
+    desc: 'Processing data and training machine learning models.',
     icon: BrainCircuit,
     items: ['Python', 'Jupyter', 'Random Forest', 'CNN', 'Data Mining'],
   },
   {
-    title: 'Alat kerja',
-    desc: 'Yang saya pakai setiap hari.',
+    title: 'Workflow',
+    desc: 'What I use every day.',
     icon: Wrench,
     items: ['Git', 'GitHub', 'VS Code', 'npm'],
   },
   {
-    title: 'Editing & Desain',
-    desc: 'Mengedit video dan merancang tampilan.',
+    title: 'Editing & Design',
+    desc: 'Editing videos and designing interfaces.',
     icon: Clapperboard,
     items: ['CapCut', 'Premiere Pro', 'Figma'],
     learning: ['Figma'],
@@ -153,12 +153,12 @@ export type Education = {
 // Riwayat pendidikan, urutkan dari yang terbaru.
 export const education: Education[] = [
   {
-    period: '2023 – Sekarang',
+    period: '2023 – Present',
     school: 'Universitas AMIKOM Yogyakarta',
     logo: '/pendidikan/amikom.png',
-    degree: 'S1 Informatika',
+    degree: 'Bachelor of Informatics',
     place: 'Sleman, Yogyakarta',
-    desc: 'Mempelajari pemrograman, rekayasa perangkat lunak, data, dan kecerdasan buatan.',
+    desc: 'Studying programming, software engineering, data, and artificial intelligence.',
   },
   {
     period: '2020 – 2023',

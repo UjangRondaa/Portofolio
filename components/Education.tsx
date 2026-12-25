@@ -45,12 +45,12 @@ export default function Education() {
       <div className="mt-5 grid gap-6 lg:grid-cols-12">
         <h2 className="line-mask lg:col-span-7">
           <span className="edu-heading block font-display text-5xl font-semibold tracking-[-0.03em] sm:text-7xl">
-            Tempat saya <em className="font-light">belajar</em>
+            Where I <em className="font-light">learned</em>
             <span className="text-sunset">.</span>
           </span>
         </h2>
         <p className="edu-intro max-w-sm self-end text-muted lg:col-span-4 lg:col-start-9">
-          Jenjang pendidikan yang membentuk cara saya bertanya dan berpikir.
+          The schools that shaped how I ask questions and think.
         </p>
       </div>
 

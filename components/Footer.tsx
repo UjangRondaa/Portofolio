@@ -69,13 +69,13 @@ export default function Footer() {
             </div>
           )}
           <div>
-            <Heading>Lokasi</Heading>
+            <Heading>Location</Heading>
             <Line className="mt-1 text-lg font-normal sm:text-2xl">{profile.location}</Line>
           </div>
         </div>
 
         <div className="flex flex-col gap-4">
-          <Heading>Halaman</Heading>
+          <Heading>Pages</Heading>
           <nav className="flex flex-col gap-3">
             {NAV_LINKS.map((l) => (
               <Line key={l.href}>
@@ -88,7 +88,7 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col gap-4">
-          <Heading>Sosial</Heading>
+          <Heading>Social</Heading>
           <nav className="flex flex-col gap-3">
             {socials
               .filter((s) => s.href)

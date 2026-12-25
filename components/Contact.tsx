@@ -13,7 +13,7 @@ const activeSocials = socials.filter((s) => s.href);
 
 // Judul besar: tiap baris berisi kata-kata. Baris kedua tampil tipis & miring.
 const TITLE = [["Let's", 'Work'], ['Together']];
-const SUBTITLE = 'Punya ide, proyek, atau peluang kolaborasi?';
+const SUBTITLE = 'Have an idea, a project, or a collaboration opportunity?';
 // Posisi lima tanda "+" di sekitar judul, seperti di lusion.co.
 const CROSSES = ['left-0 top-0', 'right-0 top-0', 'left-0 bottom-0', 'left-1/2 bottom-0 -translate-x-1/2', 'right-0 bottom-0'];
 
@@ -23,8 +23,8 @@ export default function Contact() {
 
   // Tombol kapsul membuka email; jika email kosong, mengarah ke GitHub.
   // "Let's talk" membuka aplikasi email pengunjung dengan tujuan & subjek sudah terisi.
-  const mail = `mailto:${profile.email}?subject=${encodeURIComponent(`Halo ${profile.name.split(' ')[0]}, mari ngobrol`)}`;
-  const cta = profile.email ? { href: mail, label: "Let's talk" } : { href: github?.href ?? '/', label: 'Lihat GitHub' };
+  const mail = `mailto:${profile.email}?subject=${encodeURIComponent(`Hi ${profile.name.split(' ')[0]}, let's talk`)}`;
+  const cta = profile.email ? { href: mail, label: "Let's talk" } : { href: github?.href ?? '/', label: 'View GitHub' };
 
   useGSAP(
     () => {
@@ -163,7 +163,7 @@ export default function Contact() {
                 </span>
                 <span className="flex shrink-0 items-center gap-2 text-sm text-muted group-hover:text-accent">
                   {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-                  {copied ? 'Tersalin' : 'Salin'}
+                  {copied ? 'Copied' : 'Copy'}
                 </span>
               </button>
             </li>

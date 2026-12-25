@@ -82,7 +82,7 @@ export default function Navbar() {
       <header ref={header} className="pointer-events-none fixed inset-x-0 top-0 z-50 flex items-start justify-between gap-4 px-5 py-5 sm:px-8 sm:py-7 lg:px-12">
         <a
           href="/"
-          aria-label="Ke beranda"
+          aria-label="Go to home"
           data-transition-label={profile.nickname.toUpperCase()}
           className="pointer-events-auto block self-center font-display text-lg font-semibold uppercase leading-none tracking-[0.12em] sm:text-xl"
         >
@@ -93,18 +93,18 @@ export default function Navbar() {
           </span>
         </a>
 
-        <nav aria-label="Navigasi utama" className="hd-fade pointer-events-auto flex items-center gap-3 sm:gap-5">
+        <nav aria-label="Main navigation" className="hd-fade pointer-events-auto flex items-center gap-3 sm:gap-5">
           <p className="hidden text-right text-xs font-medium leading-relaxed sm:block">
             <LocalTime timeZone={profile.timeZone} />
             <span className="block text-muted">(GMT+7)</span>
           </p>
           <a href="/kontak" className={`${fillBtn} relative px-4 py-2.5 text-xs font-bold uppercase tracking-wide sm:px-5 sm:text-sm`}>
             <Fill />
-            <RollText>Hubungi</RollText>
+            <RollText>Contact</RollText>
           </a>
           <button
             type="button"
-            aria-label="Buka menu"
+            aria-label="Open menu"
             aria-expanded={open}
             onClick={() => setOpen(true)}
             className={`${fillBtn} relative grid h-11 w-11 place-items-center`}
@@ -125,7 +125,7 @@ export default function Navbar() {
           <button
             ref={closeBtn}
             type="button"
-            aria-label="Tutup menu"
+            aria-label="Close menu"
             onClick={() => setOpen(false)}
             className={`${fillBtn} absolute right-5 top-5 grid h-11 w-11 place-items-center sm:right-8 sm:top-7`}
           >

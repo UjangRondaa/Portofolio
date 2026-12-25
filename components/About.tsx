@@ -13,9 +13,9 @@ const photoSocials = (['instagram', 'github'] as const)
   .filter((s) => s !== undefined);
 
 const STATS = [
-  { value: projects.length, from: 0, label: 'Proyek di portofolio ini', color: 'text-ink' },
-  { value: new Set(skills.flatMap((s) => s.items)).size, from: 0, label: 'Tools yang pernah saya pakai', color: 'text-accent' },
-  { value: 2023, from: 2000, label: 'Tahun mulai kuliah Informatika', color: 'text-sunset' },
+  { value: projects.length, from: 0, label: 'Projects in this portfolio', color: 'text-ink' },
+  { value: new Set(skills.flatMap((s) => s.items)).size, from: 0, label: 'Tools I have worked with', color: 'text-accent' },
+  { value: 2023, from: 2000, label: 'Year I started studying Informatics', color: 'text-sunset' },
 ];
 
 export default function About() {
@@ -87,7 +87,7 @@ export default function About() {
 
   return (
     <section ref={root} id="tentang" className="relative px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
-      <SectionLabel>Tentang saya</SectionLabel>
+      <SectionLabel>About me</SectionLabel>
 
       <div className="about-pin mt-12 grid gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-8">
@@ -107,7 +107,7 @@ export default function About() {
                   <div className="about-photo-inner absolute inset-0">
                     <Image
                       src={profile.photo}
-                      alt={`Foto ${profile.name}`}
+                      alt={`Photo of ${profile.name}`}
                       fill
                       sizes="(min-width: 1024px) 30vw, 320px"
                       quality={90}

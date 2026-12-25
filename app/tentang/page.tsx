@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import About from '@/components/About';
 
-export const metadata: Metadata = { title: 'Tentang' };
+export const metadata: Metadata = { title: 'About' };
 
 export default function Page() {
   return (

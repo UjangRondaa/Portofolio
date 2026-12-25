@@ -7,12 +7,12 @@ import { MESSAGE_MAX, NAME_MAX, PHOTO_MAX_MB, addEntry, guestbookReady, listEntr
 import { SectionLabel } from './ui';
 
 const AVATAR_COLORS = ['#FF4F9A', '#FFA53D', '#9B5CFF', '#2EE6D6', '#FF6A5C'];
-const dateFmt = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
-const relFmt = new Intl.RelativeTimeFormat('id-ID', { numeric: 'auto' });
+const dateFmt = new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
+const relFmt = new Intl.RelativeTimeFormat('en-US', { numeric: 'auto' });
 
 function timeAgo(iso: string) {
   let value = (Date.now() - new Date(iso).getTime()) / 60_000;
-  if (value < 1) return 'baru saja';
+  if (value < 1) return 'just now';
   const steps: [Intl.RelativeTimeFormatUnit, number][] = [['minute', 60], ['hour', 24], ['day', 7]];
   for (const [unit, size] of steps) {
     if (value < size) return relFmt.format(-Math.floor(value), unit);
@@ -101,7 +101,7 @@ function GuestbookSection() {
     e.target.value = '';
     if (!file) return;
     if (file.size > PHOTO_MAX_MB * 1024 * 1024) {
-      setPhotoError(`Ukuran foto maksimal ${PHOTO_MAX_MB}MB.`);
+      setPhotoError(`Maximum photo size is ${PHOTO_MAX_MB}MB.`);
       return;
     }
     setPhotoError('');
@@ -145,7 +145,7 @@ function GuestbookSection() {
       <div className="mt-5 flex flex-wrap items-end justify-between gap-6">
         <h2 className="line-mask">
           <span className="gb-heading block font-display text-5xl font-semibold tracking-[-0.03em] sm:text-7xl">
-            Tinggalkan <em className="font-light">pesan</em><span className="text-accent">.</span>
+            Leave a <em className="font-light">message</em><span className="text-accent">.</span>
           </span>
         </h2>
         {recent.length > 0 && (
@@ -156,7 +156,7 @@ function GuestbookSection() {
               ))}
             </div>
             <p className="font-mono text-xs uppercase tracking-[0.15em] text-muted">
-              <span className="text-ink">{entries!.length}</span> pesan
+              <span className="text-ink">{entries!.length}</span> messages
             </p>
           </div>
         )}
@@ -178,7 +178,7 @@ function GuestbookSection() {
           <div className="mt-8 flex items-center gap-5">
             <span className="relative">
               {preview ? (
-                <img src={preview} alt="Pratinjau foto profil" className="h-20 w-20 rounded-full object-cover ring-2 ring-accent" />
+                <img src={preview} alt="Profile photo preview" className="h-20 w-20 rounded-full object-cover ring-2 ring-accent" />
               ) : (
                 <span className="grid h-20 w-20 place-items-center rounded-full border border-dashed border-white/20 bg-raised text-muted">
                   {name.trim() ? <Avatar name={name} className="h-full w-full text-3xl" /> : <ImagePlus className="h-6 w-6" strokeWidth={1.5} />}
@@ -188,7 +188,7 @@ function GuestbookSection() {
                 <button
                   type="button"
                   onClick={() => setPhoto(null)}
-                  aria-label="Hapus foto"
+                  aria-label="Remove photo"
                   className="absolute -right-1 -top-1 grid h-7 w-7 place-items-center rounded-full bg-ink text-bg transition-colors hover:bg-accent"
                 >
                   <X className="h-3.5 w-3.5" />
@@ -198,18 +198,18 @@ function GuestbookSection() {
             <span>
               <label className="btn-ghost cursor-pointer !px-4 !py-2.5 focus-within:border-accent">
                 <ImagePlus className="h-4 w-4" />
-                {photo ? 'Ganti foto' : 'Pilih foto profil'}
+                {photo ? 'Change photo' : 'Choose profile photo'}
                 <input type="file" accept="image/png,image/jpeg,image/webp" onChange={pickPhoto} className="sr-only" />
               </label>
               <span className={`mt-2 block text-xs ${photoError ? 'text-red-400' : 'text-muted'}`}>
-                {photoError || `Opsional · JPG, PNG, WEBP · maks ${PHOTO_MAX_MB}MB`}
+                {photoError || `Optional · JPG, PNG, WEBP · max ${PHOTO_MAX_MB}MB`}
               </span>
             </span>
           </div>
 
           <div className="mt-6">
             <label htmlFor="gb-name" className={label}>
-              Nama <span className="text-accent">*</span>
+              Name <span className="text-accent">*</span>
             </label>
             <input
               id="gb-name"
@@ -217,7 +217,7 @@ function GuestbookSection() {
               onChange={(e) => setName(e.target.value)}
               maxLength={NAME_MAX}
               required
-              placeholder="Nama kamu"
+              placeholder="Your name"
               autoComplete="name"
               className={field}
             />
@@ -225,7 +225,7 @@ function GuestbookSection() {
 
           <div className="mt-5">
             <label htmlFor="gb-message" className={label}>
-              Pesan <span className="text-accent">*</span>
+              Message <span className="text-accent">*</span>
             </label>
             <div className="relative">
               <textarea
@@ -238,7 +238,7 @@ function GuestbookSection() {
                 maxLength={MESSAGE_MAX}
                 required
                 rows={5}
-                placeholder="Tulis pesanmu…"
+                placeholder="Write your message…"
                 className={`${field} resize-none pb-10`}
               />
               <span className="pointer-events-none absolute bottom-3 right-4 font-mono text-[11px] text-muted tabular-nums">
@@ -249,7 +249,7 @@ function GuestbookSection() {
           <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
 
           <button type="submit" disabled={status === 'sending'} className="btn-accent group mt-6 w-full justify-center py-4 disabled:opacity-60">
-            {status === 'sending' ? 'Mengirim…' : 'Kirim pesan'}
+            {status === 'sending' ? 'Sending…' : 'Send message'}
             {status === 'sending' ? (
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
@@ -257,20 +257,20 @@ function GuestbookSection() {
             )}
           </button>
           <p aria-live="polite" className="mt-3 text-center text-sm text-red-400 empty:mt-0">
-            {status === 'error' && 'Pesan gagal terkirim. Coba lagi sebentar lagi.'}
+            {status === 'error' && 'Your message could not be sent. Please try again shortly.'}
           </p>
         </form>
 
         <div className="gb-fade lg:col-span-7">
           {loadError ? (
-            <EmptyState>Pesan belum bisa dimuat. Coba muat ulang halaman.</EmptyState>
+            <EmptyState>Messages could not be loaded. Try reloading the page.</EmptyState>
           ) : !entries ? (
             <EmptyState>
-              <Loader2 className="h-5 w-5 animate-spin" /> Memuat pesan…
+              <Loader2 className="h-5 w-5 animate-spin" /> Loading messages…
             </EmptyState>
           ) : entries.length === 0 ? (
             <EmptyState>
-              <MessageCircle className="h-5 w-5 text-accent" /> Belum ada pesan. Jadilah yang pertama!
+              <MessageCircle className="h-5 w-5 text-accent" /> No messages yet. Be the first!
             </EmptyState>
           ) : (
             <ul className="gb-list scroll-thin -mr-2 flex max-h-[44rem] flex-col gap-3 overflow-y-auto pr-2">
@@ -283,7 +283,7 @@ function GuestbookSection() {
                 >
                   {m.is_pinned && (
                     <p className="mb-4 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.15em] text-accent">
-                      <Pin className="h-3.5 w-3.5" /> Disematkan
+                      <Pin className="h-3.5 w-3.5" /> Pinned
                     </p>
                   )}
                   <div className="flex gap-4">

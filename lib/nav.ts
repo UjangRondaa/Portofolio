@@ -5,14 +5,14 @@ export type NavLink = { href: string; label: string; labelEn: string };
 
 // Halaman yang muncul di menu dan footer.
 export const NAV_LINKS: NavLink[] = [
-  { href: '/', label: 'Beranda', labelEn: 'Home' },
-  { href: '/tentang', label: 'Tentang', labelEn: 'About' },
-  { href: '/proyek', label: 'Proyek', labelEn: 'Projects' },
-  { href: '/keahlian', label: 'Keahlian', labelEn: 'Skills' },
-  { href: '/pendidikan', label: 'Pendidikan', labelEn: 'Education' },
-  { href: '/sertifikat', label: 'Sertifikat', labelEn: 'Certificates' },
+  { href: '/', label: 'Home', labelEn: 'Home' },
+  { href: '/tentang', label: 'About', labelEn: 'About' },
+  { href: '/proyek', label: 'Projects', labelEn: 'Projects' },
+  { href: '/keahlian', label: 'Skills', labelEn: 'Skills' },
+  { href: '/pendidikan', label: 'Education', labelEn: 'Education' },
+  { href: '/sertifikat', label: 'Certificates', labelEn: 'Certificates' },
   ...(guestbookReady ? [{ href: '/pesan', label: 'Comment', labelEn: 'Comment' }] : []),
-  { href: '/kontak', label: 'Kontak', labelEn: 'Contact' },
+  { href: '/kontak', label: 'Contact', labelEn: 'Contact' },
 ];
 
 export function labelFor(path: string) {

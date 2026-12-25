@@ -44,10 +44,10 @@ export default function Skills() {
             </span>
           </h2>
           <p className="mt-6 max-w-sm leading-relaxed text-muted">
-            Untuk saat ini hanya ini tools yang saya kuasai, tapi saya sedang mempelajari beberapa tools baru untuk meningkatkan kemampuan saya
+            These are the tools I am comfortable with for now, and I am learning a few new ones to keep improving my skills.
           </p>
           <p className="mt-8 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-2 text-sm text-accent">
-            <Sparkles className="h-4 w-4" /> Sedang didalami: AI Engineering
+            <Sparkles className="h-4 w-4" /> Currently learning: AI Engineering
           </p>
         </div>
 
@@ -82,7 +82,7 @@ export default function Skills() {
                       {item}
                       {learning && (
                         <span className="ml-0.5 rounded-full bg-accent/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-accent">
-                          belajar
+                          learning
                         </span>
                       )}
                     </li>

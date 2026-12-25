@@ -62,7 +62,7 @@ export function LocalTime({ timeZone }: { timeZone: string }) {
   const [time, setTime] = useState('--.--');
 
   useEffect(() => {
-    const fmt = new Intl.DateTimeFormat('id-ID', { hour: '2-digit', minute: '2-digit', timeZone });
+    const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone });
     const tick = () => setTime(fmt.format(new Date()));
     tick();
     const id = setInterval(tick, 10_000);

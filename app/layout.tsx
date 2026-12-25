@@ -19,10 +19,10 @@ export const metadata: Metadata = {
   title: { default: `${profile.name} | ${profile.role}`, template: `%s | ${profile.name}` },
   description: profile.intro,
   openGraph: {
-    title: `${profile.name} | Portofolio`,
+    title: `${profile.name} | Portfolio`,
     description: profile.intro,
     type: 'website',
-    locale: 'id_ID',
+    locale: 'en_US',
   },
 };
 
@@ -32,7 +32,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" className={`${sans.variable} ${mono.variable} ${footerFont.variable}`}>
+    <html lang="en" className={`${sans.variable} ${mono.variable} ${footerFont.variable}`}>
       <body>
         <Preloader />
         <Cursor />
